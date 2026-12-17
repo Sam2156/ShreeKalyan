@@ -3,7 +3,7 @@
 Cooperative housing society management. React (Vite) + Node/Express + MongoDB.
 
 ## Society rules built in
-- Maintenance is **Rs 1500 per month, same for every bungalow**, collected from the 1st to the **10th**.
+- Maintenance is **Rs 1500 per month, same for every bungalow**, collected from the 1st to the **10th**. **Only the Super Admin can change this default amount** (Super Admin screen > Monthly Amount). A new amount applies to bills made from then on; old bills keep their amount.
 - **No late fee.** Unpaid bills after the 10th show as "Overdue".
 - Payment is **one full Rs 1500, cash only**. No part payments, no advance.
 - **Only the Treasurer** records cash and creates the numbered receipt (RCP-2026-0001...). A wrong receipt is cancelled with a reason; it stays in the records.
@@ -51,11 +51,10 @@ Demo logins (after `seed:dev`), password `Kalyan@2026`:
 ## Put it live (one service + MongoDB Atlas)
 1. **Database:** create a free cluster at mongodb.com/atlas. Create a database user. Network access: allow your host's IPs (or 0.0.0.0/0 for a start). Copy the connection string.
 2. **Code:** push this folder to GitHub.
-3. **Host** (Render, Railway, etc.) as one Node web service. This GitHub repository contains the app inside `society-app/`; on Render, set the service's **Root Directory** to `society-app`:
+3. **Host** (Render, Railway, etc.) as one Node web service:
    - Build command: `npm run build`
    - Start command: `npm start`
    - Environment variables: `NODE_ENV=production`, `APP_URL=https://your-site-url`, `MONGODB_URI=<Atlas string>`, `JWT_ACCESS_SECRET=<random 48 bytes>`, plus SMTP settings for reset emails.
-   The repository-root `render.yaml` contains these Render settings. For an existing Render service, update its Root Directory and commands in the Dashboard, or create/sync a Blueprint from the file.
 4. **Create your society and your Treasurer login** (host shell, once):
    ```
    SOCIETY_NAME="Shree Kalyan Bungalows" SOCIETY_REG_NO="<your reg no>" SOCIETY_CITY="Godhra" \

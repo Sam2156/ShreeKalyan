@@ -1,7 +1,6 @@
 import React from 'react';
 import { PaymentRecord } from '../types';
 import { useSociety } from '../context/SocietyContext';
-import societyStamp from '../assets/society-stamp.png';
 import { Modal } from './Modal';
 import { SocietyCrest } from './SocietyCrest';
 
@@ -17,145 +16,35 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ payment, onClose }) 
   const isPaid = payment.status === 'Verified';
   const regNo = authUser?.society?.regNo ?? '';
 
-  const handleDownloadReceiptPdf = async () => {
-    try {
-      const { jsPDF } = await import('jspdf');
-      const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 18;
-      const contentWidth = pageWidth - margin * 2;
-      const columnGap = 12;
-      const columnWidth = (contentWidth - columnGap) / 2;
-      const formatAmount = (amount: number) =>
-        `INR ${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const handleDownloadTextReceipt = () => {
+    const content = [
+      selectedSociety.toUpperCase(),
+      regNo ? `REG. NO: ${regNo}` : '',
+      '====================================================',
+      `Document Type : ${isPaid ? 'OFFICIAL MAINTENANCE RECEIPT' : 'MAINTENANCE BILL STATEMENT'}`,
+      `Reference ID  : ${payment.receiptId}`,
+      `Billing Period: ${payment.period}`,
+      `Member Name   : ${payment.memberName}`,
+      `Bungalow Unit : ${payment.unit}`,
+      `Payment Mode  : ${payment.mode}`,
+      `Status        : ${payment.status}`,
+      `Timestamp     : ${payment.paidAt}`,
+      '----------------------------------------------------',
+      `Monthly Maintenance : Rs. ${payment.baseAmount.toLocaleString('en-IN')}.00`,
+      `TOTAL AMOUNT     : Rs. ${payment.amount.toLocaleString('en-IN')}.00`,
+      '====================================================',
+      payment.receivedBy ? `Cash received by: ${payment.receivedBy} (Treasurer)` : 'Payment not received yet',
+    ].join('\n');
 
-      pdf.setDrawColor(45, 55, 72);
-      pdf.setLineWidth(0.5);
-      pdf.roundedRect(12, 12, pageWidth - 24, pageHeight - 24, 2, 2);
-
-      pdf.setTextColor(27, 45, 55);
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(18);
-      const societyName = pdf.splitTextToSize(selectedSociety.toUpperCase(), contentWidth);
-      pdf.text(societyName, margin, 29);
-      let y = 29 + societyName.length * 7;
-
-      if (regNo) {
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(9);
-        pdf.text(`REG. NO: ${regNo}`, margin, y);
-        y += 6;
-      }
-
-      pdf.setDrawColor(190, 199, 205);
-      pdf.line(margin, y, pageWidth - margin, y);
-      y += 13;
-
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(15);
-      pdf.text(isPaid ? 'OFFICIAL DIGITAL PAYMENT RECEIPT' : 'MAINTENANCE BILL STATEMENT', margin, y);
-      y += 7;
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(9);
-      pdf.setTextColor(90, 103, 112);
-      pdf.text(isPaid ? 'Payment received and recorded' : 'Payment is not yet received', margin, y);
-      y += 12;
-
-      const drawField = (label: string, value: string, x: number, top: number, width: number) => {
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(8);
-        pdf.setTextColor(90, 103, 112);
-        pdf.text(label.toUpperCase(), x, top);
-        pdf.setFont('helvetica', 'bold');
-        pdf.setFontSize(10);
-        pdf.setTextColor(27, 45, 55);
-        const lines = pdf.splitTextToSize(value || '-', width);
-        pdf.text(lines, x, top + 6);
-        return lines.length;
-      };
-
-      const drawFieldRow = (
-        left: { label: string; value: string },
-        right: { label: string; value: string },
-      ) => {
-        const leftLines = drawField(left.label, left.value, margin, y, columnWidth);
-        const rightLines = drawField(right.label, right.value, margin + columnWidth + columnGap, y, columnWidth);
-        y += 15 + Math.max(leftLines, rightLines, 1) * 4;
-      };
-
-      drawFieldRow(
-        { label: 'Member', value: payment.memberName },
-        { label: 'Bungalow unit', value: payment.unit },
-      );
-      drawFieldRow(
-        { label: 'Billing period', value: payment.period },
-        { label: 'Payment mode', value: payment.mode },
-      );
-      drawFieldRow(
-        { label: 'Receipt / bill reference', value: payment.receiptId },
-        { label: isPaid ? 'Received on' : 'Due date', value: payment.paidAt },
-      );
-
-      y += 2;
-      pdf.setDrawColor(190, 199, 205);
-      pdf.line(margin, y, pageWidth - margin, y);
-      y += 9;
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(10);
-      pdf.setTextColor(27, 45, 55);
-      pdf.text('AMOUNT DETAILS', margin, y);
-      y += 8;
-
-      const drawAmountRow = (label: string, amount: number, bold = false) => {
-        pdf.setFont('helvetica', bold ? 'bold' : 'normal');
-        pdf.setFontSize(bold ? 12 : 10);
-        pdf.setTextColor(27, 45, 55);
-        pdf.text(label, margin, y);
-        pdf.text(formatAmount(amount), pageWidth - margin, y, { align: 'right' });
-        y += bold ? 9 : 7;
-      };
-
-      drawAmountRow('Monthly maintenance', payment.baseAmount);
-      if (payment.sinkingFund > 0) drawAmountRow('Sinking fund', payment.sinkingFund);
-      if (payment.lateFee > 0) drawAmountRow('Late fee', payment.lateFee);
-      pdf.setDrawColor(190, 199, 205);
-      pdf.line(margin, y - 2, pageWidth - margin, y - 2);
-      drawAmountRow('TOTAL', payment.amount, true);
-
-      if (payment.receivedBy) {
-        y += 3;
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(9);
-        pdf.setTextColor(90, 103, 112);
-        pdf.text(`Received by: ${payment.receivedBy} (Treasurer)`, margin, y);
-      }
-
-      if (isPaid) {
-        const stamp = new Image();
-        stamp.src = societyStamp;
-        await stamp.decode();
-        const stampWidth = 38;
-        const stampHeight = stampWidth / (stamp.naturalWidth / stamp.naturalHeight);
-        const stampX = pageWidth - margin - stampWidth;
-        const stampY = Math.max(y + 8, pageHeight - 78);
-        pdf.addImage(stamp, 'PNG', stampX, stampY, stampWidth, stampHeight);
-        pdf.setFont('helvetica', 'normal');
-        pdf.setFontSize(8);
-        pdf.setTextColor(90, 103, 112);
-        pdf.text('Society stamp', stampX + stampWidth / 2, stampY + stampHeight + 4, { align: 'center' });
-      }
-
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
-      pdf.setTextColor(90, 103, 112);
-      pdf.text('System-generated document.', margin, pageHeight - 20);
-      const fileName = `${payment.receiptId}_${payment.unit}`.replace(/[^a-zA-Z0-9._-]+/g, '_');
-      pdf.save(`${fileName}.pdf`);
-    } catch (error) {
-      console.error('Failed to generate receipt PDF', error);
-      window.alert('Could not generate the PDF. Please try again.');
-    }
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${payment.receiptId}_${payment.unit}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -240,13 +129,13 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ payment, onClose }) 
           </button>
           <button
             type="button"
-            onClick={handleDownloadReceiptPdf}
+            onClick={handleDownloadTextReceipt}
             className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               download
             </span>
-            <span>{isPaid ? 'Download Receipt PDF' : 'Download Bill PDF'}</span>
+            <span>{isPaid ? 'Download Receipt' : 'Download Bill'}</span>
           </button>
         </div>
       </div>
