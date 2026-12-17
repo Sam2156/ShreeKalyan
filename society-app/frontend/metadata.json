@@ -1,0 +1,6 @@
+{
+  "name": "Kalyan SocietyOS",
+  "description": "Cooperative housing society ERP featuring role-based access, maintenance billing, double-entry accounting, resident self-service, and multi-tenant governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

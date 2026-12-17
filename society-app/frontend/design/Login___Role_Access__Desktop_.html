@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Role Access — Kalyan SocietyOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="185883aee1d5fa09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001B5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#002D8B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B6191A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#002530',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DEF4FF',
+        'light-on-tertiary-container': '#001F29',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C5FFCA',
+        'light-on-success-container': '#00210A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E1F0',
+        'light-on-surface-variant': '#444652',
+        'light-outline': '#747683',
+        'light-outline-variant': '#C4C5D4',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#00287D',
+        'dark-primary-container': '#002D8B',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#93000B',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#81D1F0',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#003C4C',
+        'dark-on-tertiary-container': '#B9EAFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#444652',
+        'dark-on-surface-variant': '#C4C5D4',
+        'dark-outline': '#8E909D',
+        'dark-outline-variant': '#444652',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#3B58B5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Institutional Brand & Security Panel -->
+    <section class="lg:col-span-5 bg-light-primary-container dark:bg-dark-surface-container-lowest text-light-on-primary-container dark:text-dark-on-surface p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtfEM56QdKYgvYwFFQhKgmnheMxVVxi3ZunFRVzV_3ytIrMU-OJ0m145mi4PpHzIDklNcmk4eqVFW5EE530xfdPBQpaYxxdGllTCQworHFphzoQTRa2kwKPFYDACAnIaKP5hEXAcHsbFwzsyjV5NImgra0Nquby8w5DbahcpZWoCLYT4wL8T7bC3akYaNfrl-o9y1a3-ShwPGsG2uKFOmk-YsFMJ8tSys4vr0Gn7Wn3KMwx2zkYTtvepk" alt="Shree Kalyan Bungalows Parivar Crest" class="w-12 h-12 rounded-full object-cover bg-light-surface-container-lowest p-0.5" data-stitch-original-src="b387795334461b2d===../../uploads/dc3e6601-bf2f-4f33-87ce-872c8be07ba3-836bc2.jpg">
+          <div>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary-container dark:text-dark-on-surface">Kalyan SocietyOS</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-primary dark:text-dark-on-surface-variant">Cooperative Housing ERP</p>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-lg max-w-md">
+        <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-primary dark:bg-dark-surface-container text-light-on-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Society-Isolated Multi-Tenant Access</span>
+        </div>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-primary-container dark:text-dark-on-surface text-balance">
+          Shree Kalyan Bungalows Parivar
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface dark:text-dark-on-surface-variant text-pretty">
+          Centralized maintenance billing, double-entry accounting, digital receipts, and resident self-service with strict role-based permissions.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline dark:border-dark-outline-variant">
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary-container dark:text-dark-on-surface tabular-nums">128</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-primary dark:text-dark-on-surface-variant">Registered Bungalows</p>
+          </div>
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary-container dark:text-dark-on-surface tabular-nums">10 Roles</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-primary dark:text-dark-on-surface-variant">RBAC &amp; Audit Logged</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-md text-light-inverse-primary dark:text-dark-on-surface-variant">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">REG. NO: GHB/AMD/2018/4412</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">JWT + Refresh Rotation</span>
+      </footer>
+    </section>
+
+    <!-- Right Sign-In & Role Access Form -->
+    <main class="lg:col-span-7 flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Sign in to your society</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Select your society workspace and authenticate with your verified credentials.
+          </p>
+        </header>
+
+        <!-- Role Quick-Switch Preview -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Access Role</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Select access role">
+            <button type="button" data-role="Society Admin" class="role-pill px-2.5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Society Admin</span>
+            </button>
+            <button type="button" data-role="Member" class="role-pill px-2.5 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Member</span>
+            </button>
+            <button type="button" data-role="Super Admin" class="role-pill px-2.5 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Super Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md">
+          <!-- Society Workspace Selector -->
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Cooperative Society</span>
+            <select class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Shree Kalyan Bungalows Co-op Housing Society</option>
+              <option>Gokul Residency Co-op Society</option>
+              <option>Sardar Patel Nagar Housing Society</option>
+              <option>Platform Super Admin Console</option>
+            </select>
+          </label>
+
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Registered Email or Member ID</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" type="email" value="secretary@kalyanparivar.org" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <!-- Password with Reveal -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+              <a href="#forgot-password" data-design-text-token="label-md" class="font-body text-label-md text-light-primary dark:text-dark-primary hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" value="••••••••••••" autocomplete="current-password" class="w-full pl-10 pr-10 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-3 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- MFA Notice for Privileged Roles -->
+          <div id="mfa-banner" class="flex items-start gap-gutter-sm p-3 rounded bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">security</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">
+              Privileged roles require 2FA verification after sign-in. All login attempts are recorded in the society audit log.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Sign In Securely</span>
+          </button>
+        </form>
+
+        <div id="login-status" hidden class="p-3 rounded bg-light-success-container text-light-on-success-container font-body text-body-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="login-status-text" data-design-text-token="body-sm">Session verified. Redirecting to workspace...</span>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">New resident? Contact Society Secretary</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">TLS 1.3</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+        });
+      }
+      var togglePw = document.getElementById('toggle-password');
+      var pwInput = document.getElementById('login-password');
+      if (togglePw && pwInput) {
+        togglePw.addEventListener('click', function () {
+          pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+        });
+      }
+      var rolePills = document.querySelectorAll('.role-pill');
+      var emailInput = document.getElementById('login-email');
+      var mfaBanner = document.getElementById('mfa-banner');
+      var roleEmails = {
+        'Society Admin': 'secretary@kalyanparivar.org',
+        'Member': 'rajesh.patel.b14@kalyanparivar.org',
+        'Super Admin': 'platform.admin@kalyansocietyos.in'
+      };
+      rolePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          rolePills.forEach(function (p) {
+            p.className = 'role-pill px-2.5 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md transition-colors duration-state-change';
+          });
+          pill.className = 'role-pill px-2.5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change';
+          var role = pill.getAttribute('data-role');
+          if (emailInput && roleEmails[role]) emailInput.value = roleEmails[role];
+          if (mfaBanner) mfaBanner.hidden = (role === 'Member');
+        });
+      });
+      var form = document.getElementById('login-form');
+      var status = document.getElementById('login-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
